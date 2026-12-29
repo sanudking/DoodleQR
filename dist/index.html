@@ -83,4 +83,17 @@
 </main>
 <dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
+<!-- Vercel Web Analytics: page views only; omit query strings and fragments. -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va('beforeSend', function (event) {
+  try {
+    const url = new URL(event.url, window.location.origin);
+    url.search = '';
+    url.hash = '';
+    return { ...event, url: url.toString() };
+  } catch (_) { return null; }
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body></html>
