@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="-RLizAHb-fVU8D1iClLXDA7klwL9PkEG7M9chsfwhMY">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafafd">
+<title>DoodleQR – Free Doodle QR Code Maker</title>
+<meta name="description" content="Turn your words or drawings into scannable QR art. Customize handwriting, colors and stars, then download a free PNG or SVG. No signup required.">
+<link rel="canonical" href="https://doodleqr.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DoodleQR">
+<meta property="og:title" content="DoodleQR – Make a doodle QR code">
+<meta property="og:description" content="Your words, your doodles, a scannable QR code. Try the free generator.">
+<meta property="og:url" content="https://doodleqr.vercel.app/">
+<meta property="og:image" content="https://doodleqr.vercel.app/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DoodleQR sample hand-lettered QR code with colored stars.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DoodleQR – Make a doodle QR code">
+<meta name="twitter:description" content="Create scannable QR art from your own words. Free, no signup.">
+<meta name="twitter:image" content="https://doodleqr.vercel.app/social-preview.png">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="qr-lib.js"></script><script defer src="glyphs.js"></script><script defer src="engine.js"></script><script defer src="lettering.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><img src="logo.svg" width="37" height="37" alt="">DoodleQR</div>
+<nav><button id="help" aria-label="How it works"><i data-i="help"></i>How it works</button><button id="library"><i data-i="folder"></i>My codes</button></nav>
+</div></header>
+<main>
+<div class="intro">
+<h1>Make a <span>doodle<svg viewBox="0 0 150 14" aria-hidden="true"><path d="M3 11Q51 -1 147 6Q91 4 56 12"/></svg></span> QR code</h1>
+<p>Turn a link and a few words into a scannable doodle.</p>
+</div>
+<div class="studio">
+<section class="controls" aria-label="Customize your QR code">
+<div>
+<label for="url">Destination link</label>
+<div class="field urlbox"><i data-i="link"></i><input type="url" id="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com"></div>
+<small class="error" id="urlError"></small>
+</div>
+<div>
+<div class="row"><label for="message" id="messageLabel">Your message</label><button id="mode" class="textbtn"><i data-i="pen"></i>Draw instead</button></div>
+<div id="typing" class="field msgbox"><textarea rows="2" id="message" placeholder="Hello there!" spellcheck="false"></textarea><div class="row"><button class="textbtn" id="random"><i data-i="shuffle"></i>Try an idea</button><span id="count">0 / 6 words</span></div></div>
+<div id="sketch" hidden class="field"><canvas id="pad" width="1000" height="315" aria-label="Draw your message using a mouse, stylus, or touch"></canvas><div class="row"><span>Draw in this box</span><div><button id="undo" class="textbtn">Undo</button><button id="clear" class="textbtn">Clear</button></div></div></div>
+<small class="error" id="textError"></small>
+</div>
+<fieldset><legend>Doodle style</legend><div id="styles"></div></fieldset>
+<fieldset aria-labelledby="inkTitle"><div class="row"><span id="inkTitle">Ink color</span><span id="hex"></span></div>
+<div id="swatches" role="group" aria-labelledby="inkTitle"></div>
+<small class="error" id="colorError"></small>
+</fieldset>
+<fieldset id="fillOptions">
+<div class="row"><span class="fillLabel">Filler style</span><div class="seg" role="group" aria-label="Filler style">
+<button id="stars" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M8 2Q9 9 16 10Q9 11 8 19Q7 11 0 10Q7 9 8 2M16 0Q16 4 20 4Q16 5 16 9Q15 5 12 4Q15 4 16 0"/></svg>Stars</button>
+<button id="brush" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"><path d="M2 12L8 5M6 16L15 4M13 15L18 9"/></svg>Lines</button>
+</div></div>
+<div id="starTools" class="row"><label for="starColor">Star color</label><div class="starControls">
+<button id="resetStar">Reset</button><label class="chip"><span id="starDot"></span><span id="starHex"></span><input type="color" id="starColor" aria-label="Star color" value="#7956c6"></label></div></div>
+<small id="toneNote" hidden>Darkened slightly for scanning.</small>
+</fieldset>
+<div class="safeline"><label for="safe">Print-friendly mode</label><button id="info" aria-label="About print-friendly mode"><i data-i="info"></i></button><input type="checkbox" id="safe" role="switch"></div>
+</section>
+<section class="stage" aria-label="QR preview and downloads">
+<div class="toolbar"><button id="status" aria-live="polite" disabled>Checking…</button><div class="tools"><button id="save" title="Save to My codes" aria-label="Save to My codes" disabled><i data-i="bookmark"></i></button><button id="expand" title="Enlarge preview" aria-label="Enlarge preview" disabled><i data-i="expand"></i></button></div></div>
+<div class="visual">
+<div class="sheet">
+<img id="code" alt="Your custom QR code" hidden><div id="empty">Preparing your doodle…</div>
+</div>
+</div>
+<div class="actions">
+<div class="download"><button id="download" disabled><i data-i="download"></i>Download PNG</button><button id="formats" disabled aria-label="More download formats" aria-expanded="false"><i data-i="down"></i></button>
+<div class="menu" id="menu" hidden><button data-type="png">PNG <span>High resolution</span></button><button data-type="svg">SVG <span>Scalable vector</span></button></div></div>
+<button id="copy" aria-label="Copy QR image" disabled><i data-i="copy"></i>Copy</button>
+</div>
+</section>
+</div>
+<footer><i data-i="lock"></i>Made in your browser. Your links and doodles stay on your device.</footer>
+<div class="footer-meta"><div class="visit-counter" aria-live="polite"><span aria-hidden="true">#</span> <span id="visitCount">—</span> visits</div><button id="feedback" class="textbtn">Send feedback</button></div>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
