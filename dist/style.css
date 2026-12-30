@@ -173,3 +173,9 @@ footer{font-size:.76rem;text-align:center;padding:18px 12px}#styles button{heigh
 .honeypot{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
 #feedbackStatus:empty{display:none}
 @media(max-width:375px){.fillLabel{flex:1}.seg button{padding:7px 5px}.actions{min-width:0}.stage{min-width:0}}
+
+/* Three filler choices stay in one row, with the label above on narrow screens. */
+#fillOptions>.row:first-child{flex-wrap:wrap;gap:8px}
+#fillOptions .seg{flex:1;justify-content:space-between}
+#fillOptions .seg button{flex:1;white-space:nowrap;justify-content:center;padding-inline:8px}
+@media(max-width:540px){#fillOptions>.row:first-child{align-items:stretch;flex-direction:column}#fillOptions .seg button{padding:9px 7px}}

@@ -34,7 +34,7 @@ function modal(title,body){
 }
 $('close').onclick=()=>$('modal').close();
 $('modal').onclick=e=>{if(e.target===$('modal')&&!e.target.matches(':hover'))$('modal').close()};
-$('help').onclick=()=>modal('How it works','<p><strong>Choose a destination.</strong> Paste a web link. If you omit the protocol, we add HTTPS. The example preview updates as you enter your own details. You can download the example or customize it first.</p><p><strong>Make it yours.</strong> Type up to six words (36 characters) or draw with a finger, stylus or mouse. The words fit between the three corner squares. Pick a doodle style to change the illustration. Choose stars or brush lines to carry your link. Click the star color swatch to pick a custom shade. Light colors are darkened for scanning.</p><p><strong>Check the result.</strong> We scan the rendered QR locally and compare the decoded address with your destination. This does not test whether the page is online.</p><p><strong>Save or share.</strong> Download a PNG or SVG, or bookmark it on this browser. Artistic codes can be sensitive to angle and light. Test on your phone and use print-friendly mode for posters.</p>');
+$('help').onclick=()=>modal('How it works','<p><strong>Choose a destination.</strong> Paste a web link. If you omit the protocol, we add HTTPS. The example preview updates as you enter your own details. You can download the example or customize it first.</p><p><strong>Make it yours.</strong> Type up to six words (36 characters) or draw with a finger, stylus or mouse. The words fit between the three corner squares. Pick a doodle style to change the illustration. Choose Stars, Lines or Doodles to carry your link. Doodles mix 25 tiny shapes. Pick a custom filler color for Stars or Doodles. Light colors are darkened for scanning.</p><p><strong>Check the result.</strong> We scan the rendered QR locally and compare the decoded address with your destination. This does not test whether the page is online.</p><p><strong>Save or share.</strong> Download a PNG or SVG, or bookmark it on this browser. Artistic codes can be sensitive to angle and light. Test on your phone and use print-friendly mode for posters.</p>');
 $('info').onclick=()=>modal('Print-friendly mode','<p>This places the artwork below a complete QR pattern. Links over 78 characters and designs that fail the artistic scan check use this layout automatically.</p><p>Keep the white margin and test a sample with your phone before printing a batch.</p>');
 function art(k){return '<svg class="art" viewBox="0 0 100 100" aria-hidden="true"><path d="'+doodles[k]+'"/></svg>'}
 for(const k of Object.keys(doodles)){
@@ -48,6 +48,7 @@ $('swatches').insertAdjacentHTML('beforeend','<label class="picker" title="Custo
 $('picker').oninput=e=>{color=e.target.value;refresh(75)};
 $('stars').onclick=()=>{filler='stars';refresh()};
 $('brush').onclick=()=>{filler='lines';refresh()};
+$('miniDoodles').onclick=()=>{filler='doodles';refresh()};
 $('starColor').oninput=()=>refresh(110);
 $('resetStar').onclick=()=>{$('starColor').value=defaultStar;refresh()};
 function updateLooks(){
@@ -55,10 +56,13 @@ function updateLooks(){
  $('fillOptions').hidden=$('safe').checked||destination($('url').value).length>78;
  $('stars').setAttribute('aria-pressed',filler==='stars');
  $('brush').setAttribute('aria-pressed',filler==='lines');
- $('starTools').hidden=filler!=='stars';
+ $('miniDoodles').setAttribute('aria-pressed',filler==='doodles');
+ $('starTools').hidden=filler==='lines';
+ $('fillerColorLabel').textContent=filler==='doodles'?'Doodle color':'Star color';
+ $('starColor').setAttribute('aria-label',$('fillerColorLabel').textContent);
  $('starDot').style.background=tone.main;
  $('starHex').textContent=tone.main.toUpperCase();
- $('toneNote').hidden=filler!=='stars'||tone.main===star;
+ $('toneNote').hidden=filler==='lines'||tone.main===star;
  $('resetStar').disabled=star===defaultStar;
  [...$('styles').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===style));
  document.querySelectorAll('[data-color]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.color===color);b.innerHTML=b.dataset.color===color?icon('check'):''});
@@ -192,7 +196,7 @@ $('safe').onchange=()=>refresh();
 function showQR(info=false){
  if(!candidate)return;
  const {o,q,img}=candidate;
- modal(info?'Scan verified':'Preview','<img alt="QR code"><a target="_blank" rel="noopener noreferrer"></a><p>'+(info?'The rendered image decoded to this address at mobile, medium and export sizes. ':'')+(q.level===4?'The doodle sits below the code to keep it scannable. ':o.filler==='lines'?'The lettering and brush lines carry your link. ':'The lettering and small stars carry your link. ')+'Test it on your phone before sharing.</p>');
+ modal(info?'Scan verified':'Preview','<img alt="QR code"><a target="_blank" rel="noopener noreferrer"></a><p>'+(info?'The rendered image decoded to this address at mobile, medium and export sizes. ':'')+(q.level===4?'The doodle sits below the code to keep it scannable. ':o.filler==='lines'?'The lettering and brush lines carry your link. ':o.filler==='doodles'?'The lettering and mini doodles carry your link. ':'The lettering and small stars carry your link. ')+'Test it on your phone before sharing.</p>');
  $('content').querySelector('img').src=img.src;
  const a=$('content').querySelector('a');a.href=o.url;a.textContent=o.url;
 }
@@ -253,7 +257,7 @@ function myCodes(){
   thumb.src=toURL(tier===4?makeSVG(o,tier,mask).svg:baseArt(o).svg);
   if(tier!==4){
    const label=row.querySelector('small');
-   label.textContent+=(o.filler==='lines'?' · Lines':' · Stars '+starTone(o.star).main.toUpperCase());
+   label.textContent+=(o.filler==='lines'?' · Lines':(o.filler==='doodles'?' · Doodles ':' · Stars ')+starTone(o.star).main.toUpperCase());
    const preview=async()=>{
     if(!thumb.isConnected||!$('modal').open)return;
     const ready=await prepareDoodle(o);

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fafafd">
 <title>DoodleQR – Free Doodle QR Code Maker</title>
-<meta name="description" content="Turn your words or drawings into scannable QR art. Customize handwriting, colors and stars, then download a free PNG or SVG. No signup required.">
+<meta name="description" content="Turn your words or drawings into scannable QR art. Customize handwriting, colors and doodle fillers, then download a free PNG or SVG. No signup required.">
 <link rel="canonical" href="https://doodleqr.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DoodleQR">
@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="Create scannable QR art from your own words. Free, no signup.">
 <meta name="twitter:image" content="https://doodleqr.vercel.app/social-preview.png">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="qr-lib.js"></script><script defer src="glyphs.js"></script><script defer src="engine.js"></script><script defer src="lettering.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script defer src="qr-lib.js"></script><script defer src="glyphs.js"></script><script defer src="engine.js"></script><script defer src="lettering.js?v=10"></script><script defer src="app.js?v=10"></script>
 </head>
 <body>
 <header><div class="bar">
@@ -57,8 +57,9 @@
 <div class="row"><span class="fillLabel">Filler style</span><div class="seg" role="group" aria-label="Filler style">
 <button id="stars" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M8 2Q9 9 16 10Q9 11 8 19Q7 11 0 10Q7 9 8 2M16 0Q16 4 20 4Q16 5 16 9Q15 5 12 4Q15 4 16 0"/></svg>Stars</button>
 <button id="brush" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"><path d="M2 12L8 5M6 16L15 4M13 15L18 9"/></svg>Lines</button>
+<button id="miniDoodles" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 17C4 15 0 12 0 8Q0 2 6 6Q12 2 12 8Q12 12 6 17M16 1L13 8L16 7L15 14L20 6L17 7Z"/></svg>Doodles</button>
 </div></div>
-<div id="starTools" class="row"><label for="starColor">Star color</label><div class="starControls">
+<div id="starTools" class="row"><label for="starColor" id="fillerColorLabel">Star color</label><div class="starControls">
 <button id="resetStar">Reset</button><label class="chip"><span id="starDot"></span><span id="starHex"></span><input type="color" id="starColor" aria-label="Star color" value="#7956c6"></label></div></div>
 <small id="toneNote" hidden>Darkened slightly for scanning.</small>
 </fieldset>

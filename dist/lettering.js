@@ -190,7 +190,45 @@ function starTone(hex=defaultStar){
  const scale=Math.min(1,115/y);
  return {main:shade(scale,0),light:hex===defaultStar?'#d4c9f6':shade(.32,173)};
 }
-function flowInk(base,cells,code,tier,tone){
+// Small, solid hand-drawn silhouettes. Each covers the module's center so
+// the QR reader can still distinguish dark and light samples.
+const miniDoodles=[
+ ['heart','M0 .92 C-.24 .76 -1 .18 -1 -.36 C-1 -.98 -.27 -1.06 0 -.46 C.27 -1.06 1 -.98 1 -.36 C1 .18 .24 .76 0 .92Z'],
+ ['sparkle','M0 -1 Q.25 -.24 1 0 Q.25 .24 0 1 Q-.25 .24 -1 0 Q-.25 -.24 0 -1Z'],
+ ['lightning','M.21 -1 L-.76 .23 L-.1 .23 L-.31 1 L.87 -.22 L.17 -.22Z'],
+ ['cloud','M-.56 .56 C-1.19 .63 -1.21 -.33 -.59 -.39 C-.54 -1 .34 -1 .48 -.45 C1.22 -.53 1.23 .55 .59 .56Z'],
+ ['leaf','M-.87 .78 Q-1.02 -.87 .96 -.96 Q1.04 .6 -.51 .75 L-.87 .99Z'],
+ ['flower','M0 -.95 Q.37 -1 .42 -.55 Q.95 -.75 1 -.24 Q1 .19 .57 .28 Q.83 .74 .37 .91 Q0 1.04 -.14 .56 Q-.73 .97 -.91 .49 Q-1 .15 -.54 -.04 Q-1 -.44 -.63 -.71 Q-.32 -.9 0 -.55Z'],
+ ['butterfly','M-.12 -.25 Q-1.12 -1.2 -1 -.32 Q-.98 .25 -.45 .29 Q-1.09 .94 -.42 .92 Q-.16 .7 0 .27 Q.16 .7 .42 .92 Q1.09 .94 .45 .29 Q.98 .25 1 -.32 Q1.12 -1.2 .12 -.25 L.05 -.72 L-.05 -.72Z'],
+ ['fish','M-.97 0 Q-.49 -.98 .48 -.28 L.98 -.69 L.88 .05 L.98 .69 L.48 .28 Q-.49 .98 -.97 0Z'],
+ ['mountain','M-1 .78 L-.34 -.65 L.02 -.09 L.42 -.94 L1 .78 Q0 .88 -1 .78Z'],
+ ['moon','M.71 -.82 C-.57 -1.37 -1.35 -.05 -.67 .77 C-.17 1.36 .72 1 .92 .32 C.02 .71 -.43 -.39 .71 -.82Z'],
+ ['paper plane','M-.95 -.72 L1 -.48 L.12 1 L-.14 .32 L-.58 .66 L-.54 .05Z'],
+ ['crown','M-.98 -.53 L-.42 -.18 L0 -.93 L.42 -.18 L.98 -.53 L.66 .68 L-.66 .68Z'],
+ ['diamond','M0 -1 L.85 -.05 Q.7 .29 0 1 L-.87 -.05Z'],
+ ['bow','M-1 -.76 Q-.52 -.55 0 -.16 Q.52 -.55 1 -.76 L.85 .76 Q.32 .57 0 .18 Q-.32 .57 -.85 .76Z'],
+ ['cup','M-.87 -.74 L.52 -.74 L.52 -.45 Q1.17 -.56 1 -.02 Q.91 .44 .46 .46 Q.27 .93 -.15 .93 Q-.75 .93 -.87 .27Z M.52 -.23 L.49 .23 Q.78 .21 .79 -.05 Q.8 -.24 .52 -.23Z'],
+ ['house','M-1 -.15 L0 -1 L1 -.15 L.67 -.15 L.67 .87 L-.67 .87 L-.67 -.15Z'],
+ ['kite','M0 -1 L.84 -.22 L0 .73 L-.84 -.22Z M-.07 .65 L.12 .67 L-.16 1 L-.35 .91Z'],
+ ['clover','M0 -.42 C-.84 -1.23 -1.33 -.19 -.55 0 C-1.33 .19 -.84 1.23 0 .42 C.84 1.23 1.33 .19 .55 0 C1.33 -.19 .84 -1.23 0 -.42Z'],
+ ['mushroom','M-.98 -.09 Q-1 -1 0 -1 Q1 -1 .98 -.09 Q.55 .08 .25 .02 L.38 .86 Q0 1.13 -.38 .86 L-.25 .02 Q-.55 .08 -.98 -.09Z'],
+ ['tulip','M-.76 -.85 L-.18 -.42 L0 -.96 L.24 -.45 L.77 -.85 Q.99 .18 .24 .39 L.2 .99 L-.2 .99 L-.24 .39 Q-.99 .18 -.76 -.85Z'],
+ ['bird','M-.98 -.5 Q-.26 -.91 .17 -.26 Q.58 -.87 1 -.63 Q.55 -.4 .68 .12 Q.46 .85 -.28 .59 Q-.72 .45 -.98 -.5Z'],
+ ['shell','M0 -1 Q.35 -1.09 .46 -.68 Q.88 -.88 .89 -.38 Q1.24 -.31 .97 .17 L.28 .87 Q0 1 -.28 .87 L-.97 .17 Q-1.24 -.31 -.89 -.38 Q-.88 -.88 -.46 -.68 Q-.35 -1.09 0 -1Z'],
+ ['wave','M-1 .52 Q-.62 -.59 -.06 -.76 Q.59 -1.04 .92 -.32 Q.22 -.51 .25 -.06 Q.34 .3 1 .15 L.96 .68 Q.25 .86 -.22 .43 Q-.64 .84 -1 .71Z'],
+ ['flame','M.2 -1 Q.24 -.44 .7 -.16 Q1.06 .36 .68 .76 Q0 1.18 -.65 .75 Q-1.05 .36 -.56 -.26 Q-.38 .09 -.14 .03 Q-.3 -.51 .2 -1Z'],
+ ['music note','M-.08 -.91 L.94 -.65 L.94 -.25 L.26 -.43 L.26 .38 C.23 1.07 -1.02 1.06 -.93 .42 Q-.86 -.08 -.08 .05Z']
+];
+function miniDoodle(x,y,s,mask){
+ // Stable pseudo-random selection by position and mask: saved codes and
+ // exports keep their pattern, with variety across different destinations.
+ let h=Math.imul(x*2+1,0x9e3779b1)^Math.imul(y*2+1,0x85ebca6b)^Math.imul(mask+1,0xc2b2ae35);
+ h=Math.imul(h^(h>>>16),0x7feb352d);h=(h^(h>>>15))>>>0;
+ const [name,d]=miniDoodles[h%miniDoodles.length];
+ const angle=((h>>>8)%5-2)*8;
+ return '<path data-doodle="'+name+'" fill-rule="evenodd" transform="translate('+x+' '+y+') rotate('+angle+') scale('+s+')" d="'+d+'"/>';
+}
+function flowInk(base,cells,code,tier,tone,useDoodles=false){
  let stars='',holes='';
  const r=[.161,.176,.19,.203][tier],s=[.37,.394,.42,.46][tier];
  const w=base.img.width;
@@ -209,7 +247,7 @@ function flowInk(base,cells,code,tier,tone){
    dx/=h;dy/=h;
    offsets.set(p.y*base.n+p.x,{x:x+dx*d,y:y+dy*d,dx:-dx*(d+r),dy:-dy*(d+r)});
   }else{
-   const star='<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 -1 Q.30 -.30 1 0 Q.30 .30 0 1 Q-.30 .30 -1 0 Q-.30 -.30 0 -1Z"/>';
+   const star=useDoodles?miniDoodle(x,y,s,code.maskPattern):'<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 -1 Q.30 -.30 1 0 Q.30 .30 0 1 Q-.30 .30 -1 0 Q-.30 -.30 0 -1Z"/>';
    if(dark)stars+=star;else holes+=star;
   }
  }
@@ -219,7 +257,7 @@ function flowInk(base,cells,code,tier,tone){
 function renderDoodle(o,{base,cells,code},level){
  const art=o.filler==='lines'
   ?base.art+inkPaths(code.modules,base.n,level,base.img)
-  :flowInk(base,cells,code,level,starTone(o.star));
+  :flowInk(base,cells,code,level,starTone(o.star),o.filler==='doodles');
  return {svg:makePaper(o,base.n,art),b:base.n+8,level,value:base.value};
 }
 
