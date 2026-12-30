@@ -18,7 +18,7 @@ const icons={
 };
 const icon=k=>'<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg></i>';
 document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
-let filler='stars',style='Happy',color='#191821',isDrawing=false,lines=[],candidate=null,job=0,delay,toastTimer,activePen=null;
+let filler='doodles',style='Happy',color='#191821',isDrawing=false,lines=[],candidate=null,job=0,delay,toastTimer,activePen=null;
 const colors={'Graphite':'#191821','Violet':'#6842e4','Blue':'#2859cb','Teal':'#08786d','Rose':'#bf285a','Rust':'#bd491d'};
 const storeName='doodleqr.saved.v1';
 let library=[];
